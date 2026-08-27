@@ -54,7 +54,7 @@ add_custom_command(
         ${ENTITIES_CPP}
 
     COMMAND
-        "LSAN_OPTIONS=suppressions=${CMAKE_BINARY_DIR}/../../dist/share/snaplogger/suppress-leaks.txt"
+        $<$<CONFIG:Debug>:${CMAKE_COMMAND};-E;env;"LSAN_OPTIONS=suppressions=${CMAKE_BINARY_DIR}/../../dist/share/snaplogger/suppress-leaks.txt">
         $<TARGET_FILE:generate_entities> --output ${ENTITIES_CPP} entities.json
 
     WORKING_DIRECTORY
