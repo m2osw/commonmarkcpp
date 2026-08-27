@@ -49,12 +49,16 @@ project(commonmark_entities)
 
 set(ENTITIES_CPP ${PROJECT_BINARY_DIR}/commonmark_entities.cpp)
 
+if(SANITIZE)
+  set(ENV{LSAN_OPTIONS} "suppressions=${CMAKE_BINARY_DIR}/../../dist/share/snaplogger/suppress-leaks.txt")
+endif()
+
+        #"LSAN_OPTIONS=suppressions=${CMAKE_BINARY_DIR}/../../dist/share/snaplogger/suppress-leaks.txt"
 add_custom_command(
     OUTPUT
         ${ENTITIES_CPP}
 
     COMMAND
-        $<$<CONFIG:Debug>:${CMAKE_COMMAND};-E;env;"LSAN_OPTIONS=suppressions=${CMAKE_BINARY_DIR}/../../dist/share/snaplogger/suppress-leaks.txt">
         $<TARGET_FILE:generate_entities> --output ${ENTITIES_CPP} entities.json
 
     WORKING_DIRECTORY
@@ -65,6 +69,8 @@ add_custom_command(
 
     DEPENDS
         generate_entities
+
+    VERBATIM
 )
 
 add_custom_target(${PROJECT_NAME}
