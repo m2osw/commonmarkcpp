@@ -50,7 +50,7 @@ project(commonmark_entities)
 set(ENTITIES_CPP ${PROJECT_BINARY_DIR}/commonmark_entities.cpp)
 
 if(SANITIZE)
-  set(ENV{LSAN_OPTIONS} "suppressions=${CMAKE_BINARY_DIR}/../../dist/share/snaplogger/suppress-leaks.txt")
+    set(ENV{LSAN_OPTIONS} "suppressions=${CMAKE_BINARY_DIR}/../../dist/share/snaplogger/suppress-leaks.txt")
 endif()
 
         #"LSAN_OPTIONS=suppressions=${CMAKE_BINARY_DIR}/../../dist/share/snaplogger/suppress-leaks.txt"
